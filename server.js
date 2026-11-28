@@ -107,7 +107,13 @@ app.use((err, req, res, next) => {
   console.error('Unhandled Server Error:', err.message);
   return res.status(500).json({ error: 'Internal server error.' });
 });
-
+app.get("/api/health", (req, res) => {
+  res.json({
+    status: "online",
+    name: "ULTRON AI",
+    message: "Backend is working!"
+  });
+});
 app.listen(PORT, () => {
   console.log(`ULTRON AI Backend running securely on port ${PORT}`);
 });
